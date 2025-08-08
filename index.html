@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema EAD Enorsul  - Plataforma de Ensino Corporativo</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EAD Corporativo Enorsul</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#cursos" class="nav-link" data-section="cursos">Cursos</a></li>
+                    <li><a href="#usuarios" class="nav-link" data-section="usuarios">Usuários</a></li>
+                    <li><a href="#relatorios" class="nav-link" data-section="relatorios">Relatórios</a></li>
+                    <li><a href="#configuracoes" class="nav-link" data-section="configuracoes">Configurações</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="user-avatar">
+                    <span class="user-name">Admin</span>
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-logout" onclick="authSystem.logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <p>Visão geral do sistema de ensino corporativo</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>1,247</h3>
+                        <p>Usuários Ativos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>45</h3>
+                        <p>Cursos Disponíveis</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>892</h3>
+                        <p>Certificados Emitidos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>87%</h3>
+                        <p>Taxa de Conclusão</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Atividade Recente</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>João Silva</strong> completou o curso "Liderança Eficaz"</p>
+                                <span class="activity-time">Há 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Maria Santos</strong> conquistou a medalha "Excelência"</p>
+                                <span class="activity-time">Há 4 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Pedro Costa</strong> iniciou o curso "Vendas Avançadas"</p>
+                                <span class="activity-time">Há 6 horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Cursos em Destaque</h3>
+                    <div class="featured-courses">
+                        <div class="course-item">
+                            <div class="course-image">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="course-info">
+                                <h4>Gestão de Projetos</h4>
+                                <p>1.2k alunos inscritos</p>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span>75% completo</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-image">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="course-info">
+                                <h4>Liderança Eficaz</h4>
+                                <p>856 alunos inscritos</p>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 90%"></div>
+                                    </div>
+                                    <span>90% completo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cursos Section -->
+        <section id="cursos" class="section">
+            <div class="section-header">
+                <h1>Gestão de Cursos</h1>
+                <button class="btn btn-primary" onclick="openModal('create-course-modal')">
+                    <i class="fas fa-plus"></i> Criar Novo Curso
+                </button>
+            </div>
+
+            <!-- Course Filters -->
+            <div class="filters">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar cursos..." id="course-search">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="active">Ativos</button>
+                    <button class="filter-btn" data-filter="draft">Rascunhos</button>
+                    <button class="filter-btn" data-filter="completed">Concluídos</button>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid" id="courses-container">
+                <!-- Courses will be loaded here -->
+            </div>
+        </section>
+
+
+
+        <!-- Usuários Section -->
+        <section id="usuarios" class="section">
+            <div class="section-header">
+                <h1>Gestão de Usuários</h1>
+                <button class="btn btn-primary" onclick="openModal('create-user-modal')">
+                    <i class="fas fa-plus"></i> Adicionar Usuário
+                </button>
+            </div>
+
+            <!-- User Management -->
+            <div class="user-management">
+                <div class="user-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar usuários..." id="user-search">
+                    </div>
+                    <select id="department-filter">
+                        <option value="">Todos os Departamentos</option>
+                        <option value="vendas">Vendas</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="ti">TI</option>
+                        <option value="rh">RH</option>
+                    </select>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Usuário</th>
+                                <th>Email</th>
+                                <th>Departamento</th>
+                                <th>Cursos Inscritos</th>
+                                <th>Progresso</th>
+                                <th>Pontos</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relatórios Section -->
+        <section id="relatorios" class="section fullscreen-section">
+            <div class="section-header">
+                <h1>Relatórios e Analytics</h1>
+            </div>
+
+            <div class="reports-container">
+                <!-- Report Filters -->
+                <div class="report-filters">
+                    <div class="date-range">
+                        <label>Período:</label>
+                        <input type="date" id="start-date">
+                        <span>até</span>
+                        <input type="date" id="end-date">
+                        <button class="btn btn-secondary" onclick="generateReport()">Gerar Relatório</button>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Progresso por Departamento</h3>
+                        <canvas id="department-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Taxa de Conclusão Mensal</h3>
+                        <canvas id="completion-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Cursos</h3>
+                        <canvas id="courses-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Engajamento por Período</h3>
+                        <canvas id="engagement-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Reports -->
+                <div class="detailed-reports">
+                    <div class="report-card">
+                        <h3>Relatório de Performance</h3>
+                        <div class="report-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Métrica</th>
+                                        <th>Valor Atual</th>
+                                        <th>Meta</th>
+                                        <th>Variação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Taxa de Conclusão</td>
+                                        <td>87%</td>
+                                        <td>90%</td>
+                                        <td class="negative">-3%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tempo Médio de Conclusão</td>
+                                        <td>15 dias</td>
+                                        <td>12 dias</td>
+                                        <td class="negative">+3 dias</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Satisfação dos Usuários</td>
+                                        <td>4.5/5</td>
+                                        <td>4.0/5</td>
+                                        <td class="positive">+0.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usuários que Completaram</td>
+                                        <td>1.247</td>
+                                        <td>1.200</td>
+                                        <td class="positive">+47</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usuários em Andamento</td>
+                                        <td>892</td>
+                                        <td>800</td>
+                                        <td class="negative">+92</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usuários Reprovados</td>
+                                        <td>156</td>
+                                        <td>100</td>
+                                        <td class="negative">+56</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configurações Section -->
+        <section id="configuracoes" class="section">
+            <div class="section-header">
+                <h1>Configurações do Sistema</h1>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>Configurações Gerais</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Nome da Empresa</label>
+                            <input type="text" value="Minha Empresa" id="company-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Logo da Empresa</label>
+                            <input type="file" accept="image/*" id="company-logo">
+                        </div>
+                        <div class="form-group">
+                            <label>Fuso Horário</label>
+                            <select id="timezone">
+                                <option value="America/Sao_Paulo">Brasília (GMT-3)</option>
+                                <option value="America/Manaus">Manaus (GMT-4)</option>
+                                <option value="America/Belem">Belém (GMT-3)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Configurações de Notificações</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Notificações por Email
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Notificações Push
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Lembretes de Cursos
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Relatórios Semanais
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Notificações</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Integrações</h3>
+                    <div class="integrations-list">
+                        <div class="integration-item">
+                            <div class="integration-info">
+                                <i class="fab fa-slack"></i>
+                                <span>Slack</span>
+                            </div>
+                            <button class="btn btn-secondary">Conectar</button>
+                        </div>
+                        <div class="integration-item">
+                            <div class="integration-info">
+                                <i class="fab fa-microsoft"></i>
+                                <span>Microsoft Teams</span>
+                            </div>
+                            <button class="btn btn-secondary">Conectar</button>
+                        </div>
+                        <div class="integration-item">
+                            <div class="integration-info">
+                                <i class="fas fa-database"></i>
+                                <span>ERP</span>
+                            </div>
+                            <button class="btn btn-secondary">Conectar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Perfil do Usuário</h3>
+                    <form class="settings-form">
+                        <div class="profile-avatar-section">
+                            <div class="avatar-container">
+                                <img src="https://via.placeholder.com/120x120/667eea/ffffff?text=A" alt="Avatar" class="profile-avatar" id="admin-profile-avatar">
+                                <div class="avatar-overlay">
+                                    <label for="admin-avatar-upload" class="avatar-upload-btn">
+                                        <i class="fas fa-camera"></i>
+                                    </label>
+                                    <input type="file" id="admin-avatar-upload" accept="image/*" style="display: none;" onchange="handleAdminAvatarUpload(event)">
+                                </div>
+                            </div>
+                            <div class="avatar-info">
+                                <h4>Foto de Perfil</h4>
+                                <p>Clique na câmera para alterar sua foto de perfil</p>
+                                <p class="avatar-tip">Formatos aceitos: JPG, PNG, GIF (máx. 5MB)</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" id="admin-name" value="Administrador">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="admin-email" value="admin@enorsul.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Departamento</label>
+                            <input type="text" id="admin-department" value="TI">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Perfil</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Manutenção do Sistema</h3>
+                    <div class="system-maintenance">
+                        <div class="maintenance-item">
+                            <div class="maintenance-info">
+                                <i class="fas fa-database"></i>
+                                <div>
+                                    <h4>Limpar Sistema</h4>
+                                    <p>Remove todos os dados existentes (cursos, usuários, etc.) para começar do zero</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger" onclick="clearSystemData()">
+                                <i class="fas fa-trash"></i> Limpar Sistema
+                            </button>
+                        </div>
+                        <div class="maintenance-item">
+                            <div class="maintenance-info">
+                                <i class="fas fa-download"></i>
+                                <div>
+                                    <h4>Exportar Dados</h4>
+                                    <p>Fazer backup de todos os dados do sistema</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="exportSystemData()">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                        </div>
+                        <div class="maintenance-item">
+                            <div class="maintenance-info">
+                                <i class="fas fa-upload"></i>
+                                <div>
+                                    <h4>Importar Dados</h4>
+                                    <p>Restaurar dados de um backup anterior</p>
+                                </div>
+                            </div>
+                            <input type="file" id="import-data" accept=".json" style="display: none;" onchange="importSystemData(event)">
+                            <button class="btn btn-secondary" onclick="document.getElementById('import-data').click()">
+                                <i class="fas fa-upload"></i> Importar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Create Course Modal -->
+    <div id="create-course-modal" class="modal">
+        <div class="modal-content fullscreen-modal">
+            <div class="modal-header">
+                <div class="header-content">
+                    <h2><i class="fas fa-plus-circle"></i> Criar Novo Curso</h2>
+                    <div class="progress-indicator">
+                        <span class="progress-step active" data-step="1">Informações Básicas</span>
+                        <span class="progress-step" data-step="2">Conteúdo</span>
+                        <span class="progress-step" data-step="3">Avaliações</span>
+                        <span class="progress-step" data-step="4">Gamificação</span>
+                        <span class="progress-step" data-step="5">Fórum</span>
+                        <span class="progress-step" data-step="6">Certificação</span>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeModal('create-course-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="create-course-form">
+                <!-- Informações Básicas -->
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle"></i> Informações Básicas</h3>
+                    <div class="form-group">
+                        <label>Título do Curso</label>
+                        <input type="text" required id="course-title">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea required id="course-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select required id="course-category">
+                                <option value="">Selecione uma categoria</option>
+                                <option value="lideranca">Liderança</option>
+                                <option value="vendas">Vendas</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="ti">Tecnologia</option>
+                                <option value="rh">Recursos Humanos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Duração (horas)</label>
+                            <input type="number" required id="course-duration">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Imagem do Curso</label>
+                        <input type="file" accept="image/*" id="course-image">
+                    </div>
+                </div>
+
+                <!-- Conteúdo do Curso -->
+                <div class="form-section">
+                    <h3><i class="fas fa-video"></i> Conteúdo do Curso</h3>
+                    
+                    <!-- Vídeos -->
+                    <div class="content-section">
+                        <h4>Vídeos do Curso</h4>
+                        <div class="video-links-area">
+                            <div class="video-links-header">
+                                <p>Adicione links de vídeos do YouTube, Vimeo ou outras plataformas</p>
+                                <button type="button" class="btn btn-primary" id="add-video-link-btn">
+                                    <i class="fas fa-plus"></i> Adicionar Vídeo
+                                </button>
+                            </div>
+                            <div class="video-links-list" id="video-links-list">
+                                <!-- Links de vídeos serão adicionados aqui -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arquivos para Download -->
+                    <div class="content-section">
+                        <h4>Arquivos para Download</h4>
+                        <div class="file-upload-area">
+                            <div class="upload-zone" id="file-upload-zone">
+                                <i class="fas fa-file-upload"></i>
+                                <p>Arraste arquivos aqui ou clique para selecionar</p>
+                                <input type="file" id="course-files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar" style="display: none;">
+                            </div>
+                            <div class="file-list" id="file-list">
+                                <!-- Arquivos serão adicionados aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avaliações e Quizzes -->
+                <div class="form-section">
+                    <h3><i class="fas fa-question-circle"></i> Avaliações e Quizzes</h3>
+                    <div class="assessment-controls">
+                        <button type="button" class="btn btn-secondary" onclick="addQuiz()">
+                            <i class="fas fa-plus"></i> Adicionar Quiz
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="addEssay()">
+                            <i class="fas fa-plus"></i> Adicionar Questão Discursiva
+                        </button>
+                    </div>
+                    <div class="assessments-container" id="assessments-container">
+                        <!-- Avaliações serão adicionadas aqui -->
+                    </div>
+                </div>
+
+                <!-- Gamificação -->
+                <div class="form-section">
+                    <h3><i class="fas fa-trophy"></i> Gamificação</h3>
+                    <div class="gamification-settings">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enable-gamification" checked> Ativar Gamificação
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pontos por Módulo Concluído</label>
+                                <input type="number" id="points-per-module" value="100" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Pontos por Quiz Aprovado</label>
+                                <input type="number" id="points-per-quiz" value="50" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Medalhas Disponíveis</label>
+                            <div class="badges-container" id="badges-container">
+                                <div class="badge-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>Primeiro Módulo</span>
+                                    <input type="number" value="1" min="1" class="badge-requirement">
+                                </div>
+                                <div class="badge-item">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Curso Completo</span>
+                                    <input type="number" value="100" min="1" class="badge-requirement">
+                                </div>
+                                <div class="badge-item">
+                                    <i class="fas fa-award"></i>
+                                    <span>Excelência</span>
+                                    <input type="number" value="90" min="1" class="badge-requirement">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fóruns e Comunidade -->
+                <div class="form-section">
+                    <h3><i class="fas fa-comments"></i> Fóruns e Comunidade</h3>
+                    <div class="forum-settings">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enable-forum" checked> Ativar Fórum de Discussão
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Tópicos Sugeridos</label>
+                            <div class="topics-container" id="topics-container">
+                                <div class="topic-item">
+                                    <input type="text" placeholder="Ex: Dúvidas sobre o conteúdo" class="topic-input">
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="removeTopic(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="addTopic()">
+                                <i class="fas fa-plus"></i> Adicionar Tópico
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enable-mentor" checked> Permitir Mentoria
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificação -->
+                <div class="form-section">
+                    <h3><i class="fas fa-certificate"></i> Certificação</h3>
+                    <div class="certification-settings">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enable-certification" checked> Emitir Certificado
+                            </label>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nota Mínima para Certificado (%)</label>
+                                <input type="number" id="min-grade" value="70" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Duração do Certificado (meses)</label>
+                                <input type="number" id="cert-validity" value="24" min="1">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Modelo do Certificado</label>
+                            <select id="cert-template" onchange="showCertificatePreview()">
+                                <option value="standard">Padrão - Clássico</option>
+                                <option value="premium">Premium - Elegante</option>
+                                <option value="modern">Moderno - Minimalista</option>
+                                <option value="corporate">Corporativo - Profissional</option>
+                                <option value="academic">Acadêmico - Formal</option>
+                                <option value="creative">Criativo - Colorido</option>
+                                <option value="minimal">Minimalista - Simples</option>
+                                <option value="luxury">Luxo - Premium</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cor Principal</label>
+                                <input type="color" id="cert-primary-color" value="#667eea" onchange="showCertificatePreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>Cor Secundária</label>
+                                <input type="color" id="cert-secondary-color" value="#764ba2" onchange="showCertificatePreview()">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Logo da Empresa no Certificado</label>
+                            <input type="file" accept="image/*" id="cert-logo" onchange="handleLogoUpload()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Texto Personalizado do Certificado</label>
+                            <textarea id="cert-text" rows="3" placeholder="Este certificado atesta que [NOME] completou com sucesso o curso [CURSO]..." onchange="showCertificatePreview()">Este certificado atesta que [NOME] completou com sucesso o curso [CURSO] com excelente aproveitamento, demonstrando competência e dedicação no aprendizado.</textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Assinatura do Instrutor</label>
+                                <input type="text" id="instructor-signature" placeholder="Nome do instrutor" onchange="showCertificatePreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>Cargo do Instrutor</label>
+                                <input type="text" id="instructor-title" placeholder="Especialista em..." onchange="showCertificatePreview()">
+                            </div>
+                        </div>
+                        
+                        <!-- Preview do Certificado -->
+                        <div class="certificate-preview-section">
+                            <h4>Preview do Certificado</h4>
+                            <div class="certificate-preview" id="certificate-preview">
+                                <!-- Preview será carregado dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <div class="action-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Preencha todas as informações necessárias para criar seu curso</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('create-course-modal')">
+                            <i class="fas fa-times"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus-circle"></i>
+                            Criar Curso
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="create-user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Novo Usuário</h2>
+                <button class="modal-close" onclick="closeModal('create-user-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="create-user-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" required id="user-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Sobrenome</label>
+                        <input type="text" required id="user-lastname">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required id="user-email">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departamento</label>
+                        <select required id="user-department">
+                            <option value="">Selecione um departamento</option>
+                            <option value="vendas">Vendas</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="ti">TI</option>
+                            <option value="rh">RH</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cargo</label>
+                        <input type="text" required id="user-role">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" required id="user-password">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-user-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Adicionar Usuário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth-system.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/reports.js"></script>
+    
+    <script>
+        // Verificar autenticação quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar se deve redirecionar automaticamente
+            if (window.authSystem && window.authSystem.shouldAutoRedirect()) {
+                return;
+            }
+            
+            // Proteger rota - apenas administradores podem acessar
+            if (!window.authSystem || !window.authSystem.protectRoute('admin')) {
+                return;
+            }
+            
+            // Atualizar informações do usuário na interface
+            if (window.authSystem.currentUser) {
+                const user = window.authSystem.currentUser;
+                
+                // Atualizar avatar e nome
+                const avatar = document.querySelector('.user-info .user-avatar');
+                const userName = document.querySelector('.user-info .user-name');
+                
+                if (avatar) avatar.src = user.avatar;
+                if (userName) userName.textContent = user.name;
+                
+                // Atualizar avatar do perfil se existir
+                const profileAvatar = document.getElementById('admin-profile-avatar');
+                if (profileAvatar && user.avatar) {
+                    profileAvatar.src = user.avatar;
+                }
+                
+                // Preencher informações do perfil
+                const adminName = document.getElementById('admin-name');
+                const adminEmail = document.getElementById('admin-email');
+                const adminDepartment = document.getElementById('admin-department');
+                
+                if (adminName) adminName.value = user.name;
+                if (adminEmail) adminEmail.value = user.email || 'admin@enorsul.com';
+                if (adminDepartment) adminDepartment.value = user.department || 'TI';
+            }
+        });
+        
+        // Função para lidar com upload de avatar do administrador
+        function handleAdminAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validar tipo de arquivo
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            // Validar tamanho do arquivo (máximo 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                
+                // Atualizar avatar no perfil
+                const profileAvatar = document.getElementById('admin-profile-avatar');
+                if (profileAvatar) {
+                    profileAvatar.src = imageData;
+                }
+                
+                // Atualizar avatar no header
+                const headerAvatar = document.querySelector('.user-info .user-avatar');
+                if (headerAvatar) {
+                    headerAvatar.src = imageData;
+                }
+                
+                // Salvar no sistema de autenticação
+                if (window.authSystem && window.authSystem.currentUser) {
+                    window.authSystem.currentUser.avatar = imageData;
+                    window.authSystem.updateUserAvatar(imageData);
+                }
+                
+                // Mostrar mensagem de sucesso
+                showAdminNotification('Avatar atualizado com sucesso!', 'success');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Função para mostrar notificações no admin
+        function showAdminNotification(message, type = 'info') {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#007bff'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 5px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Funções de manutenção do sistema
+        function clearSystemData() {
+            if (window.dataManager) {
+                window.dataManager.clearAllData();
+            } else {
+                alert('Sistema de dados não encontrado!');
+            }
+        }
+
+        function exportSystemData() {
+            if (window.dataManager) {
+                window.dataManager.exportData();
+            } else {
+                alert('Sistema de dados não encontrado!');
+            }
+        }
+
+        function importSystemData(event) {
+            const file = event.target.files[0];
+            if (file && window.dataManager) {
+                window.dataManager.importData(file);
+            } else {
+                alert('Sistema de dados não encontrado!');
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .profile-avatar-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #667eea;
+            object-fit: cover;
+        }
+        
+        .avatar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .avatar-container:hover .avatar-overlay {
+            opacity: 1;
+        }
+        
+        .avatar-upload-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        
+        .avatar-upload-btn:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .avatar-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .avatar-info p {
+            margin: 0 0 0.25rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .avatar-tip {
+            font-size: 0.8rem !important;
+            color: #999 !important;
+            font-style: italic;
+        }
+
+        /* Estilos para manutenção do sistema */
+        .system-maintenance {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .maintenance-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .maintenance-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .maintenance-info i {
+            font-size: 1.5rem;
+            color: #667eea;
+            width: 40px;
+            text-align: center;
+        }
+
+        .maintenance-info h4 {
+            margin: 0 0 0.25rem 0;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .maintenance-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para vídeos por link */
+        .video-links-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            background: #f8f9fa;
+        }
+
+        .video-links-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .video-links-header p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .video-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .video-link-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .video-link-preview {
+            flex-shrink: 0;
+        }
+
+        .video-link-preview iframe {
+            border-radius: 4px;
+        }
+
+        .video-link-info {
+            flex: 1;
+        }
+
+        .video-link-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .video-link-platform {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .video-link-description {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .video-link-actions {
+            flex-shrink: 0;
+        }
+
+        /* Modal para adicionar vídeo */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-top: 1px solid #e9ecef;
+        }
+    </style>
+    
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth-system.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/reports.js"></script>
+    
+    <script>
+        // Proteção de rota - verificar se usuário é admin
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado, verificando sistemas...');
+            
+            // Verificar se todos os sistemas estão disponíveis
+            if (!window.dataManager) {
+                console.error('DataManager não está disponível!');
+                return;
+            }
+            
+            if (!window.authSystem) {
+                console.error('AuthSystem não está disponível!');
+                return;
+            }
+            
+            console.log('Todos os sistemas estão disponíveis');
+            
+            if (window.authSystem) {
+                if (!window.authSystem.protectRoute('admin')) {
+                    return; // Redirecionamento será feito pelo authSystem
+                }
+                
+                // Atualizar interface com dados do usuário
+                window.authSystem.updateUI();
+            }
+            
+            // Verificar se o courseManager foi inicializado
+            if (window.courseManager) {
+                console.log('CourseManager inicializado com sucesso');
+                // Forçar renderização inicial dos cursos
+                window.courseManager.renderCourses();
+            } else {
+                console.error('CourseManager não foi inicializado!');
+                // Tentar inicializar manualmente
+                if (typeof CourseManager !== 'undefined') {
+                    window.courseManager = new CourseManager();
+                    console.log('CourseManager inicializado manualmente');
+                }
+            }
+        });
+        
+        // Função para navegar entre as seções do formulário de criação de curso
+        function navigateToStep(stepNumber) {
+            // Atualizar indicador de progresso
+            const progressSteps = document.querySelectorAll('.progress-step');
+            progressSteps.forEach((step, index) => {
+                if (index + 1 === stepNumber) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+            
+            // Rolar para a seção correspondente
+            const formSections = document.querySelectorAll('#create-course-form .form-section');
+            if (formSections[stepNumber - 1]) {
+                formSections[stepNumber - 1].scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }
+        }
+        
+        // Adicionar event listeners aos passos do progresso
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressSteps = document.querySelectorAll('.progress-step');
+            progressSteps.forEach((step, index) => {
+                step.addEventListener('click', () => {
+                    navigateToStep(index + 1);
+                });
+            });
+        });
+        
+        // Função para atualizar o progresso baseado no scroll
+        function updateProgressOnScroll() {
+            const formSections = document.querySelectorAll('#create-course-form .form-section');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const formContainer = document.querySelector('#create-course-form');
+            
+            if (!formContainer) return;
+            
+            const containerTop = formContainer.offsetTop;
+            const containerHeight = formContainer.offsetHeight;
+            const scrollTop = formContainer.scrollTop;
+            
+            // Calcular qual seção está mais visível
+            let activeSection = 1;
+            formSections.forEach((section, index) => {
+                const sectionTop = section.offsetTop - containerTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollTop >= sectionTop - 100 && scrollTop < sectionTop + sectionHeight - 100) {
+                    activeSection = index + 1;
+                }
+            });
+            
+            // Atualizar indicador de progresso
+            progressSteps.forEach((step, index) => {
+                if (index + 1 === activeSection) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+        
+        // Adicionar listener de scroll para atualizar progresso
+        document.addEventListener('DOMContentLoaded', function() {
+            const formContainer = document.querySelector('#create-course-form');
+            if (formContainer) {
+                formContainer.addEventListener('scroll', updateProgressOnScroll);
+            }
+        });
+    </script>
+</body>
+</html> 

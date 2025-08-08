@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Integração - Sistema EAD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #5a6fd8;
+        }
+        .test-button.danger {
+            background: #dc3545;
+        }
+        .test-button.danger:hover {
+            background: #c82333;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teste de Integração - Sistema EAD</h1>
+    
+    <div class="test-section">
+        <h2>1. Teste do DataManager</h2>
+        <button class="test-button" onclick="testDataManager()">Testar DataManager</button>
+        <div id="dataManager-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Teste de Criação de Curso</h2>
+        <button class="test-button" onclick="testCreateCourse()">Criar Curso de Teste</button>
+        <div id="createCourse-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Teste de Listagem de Cursos</h2>
+        <button class="test-button" onclick="testListCourses()">Listar Cursos</button>
+        <div id="listCourses-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Teste de Limpeza</h2>
+        <button class="test-button danger" onclick="testClearData()">Limpar Todos os Dados</button>
+        <div id="clearData-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. Navegação</h2>
+        <button class="test-button" onclick="window.open('index.html', '_blank')">Abrir Área Administrativa</button>
+        <button class="test-button" onclick="window.open('colaborador.html', '_blank')">Abrir Área do Colaborador</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth-system.js"></script>
+    
+    <script>
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+        
+        function testDataManager() {
+            try {
+                if (!window.dataManager) {
+                    showResult('dataManager-result', '❌ DataManager não encontrado', 'error');
+                    return;
+                }
+                
+                const data = window.dataManager.getData();
+                if (!data) {
+                    showResult('dataManager-result', '❌ Não foi possível obter dados do DataManager', 'error');
+                    return;
+                }
+                
+                showResult('dataManager-result', 
+                    `✅ DataManager funcionando!<br>
+                    Cursos: ${data.courses.length}<br>
+                    Usuários: ${data.users.length}<br>
+                    Certificados: ${data.certificates.length}`, 
+                    'success');
+            } catch (error) {
+                showResult('dataManager-result', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+        
+        function testCreateCourse() {
+            try {
+                if (!window.dataManager) {
+                    showResult('createCourse-result', '❌ DataManager não encontrado', 'error');
+                    return;
+                }
+                
+                const testCourse = {
+                    title: 'Curso de Teste - ' + new Date().toLocaleTimeString(),
+                    description: 'Este é um curso de teste para verificar a integração.',
+                    category: 'ti',
+                    duration: 2,
+                    lessons: 4,
+                    status: 'ativo',
+                    instructor: 'Instrutor Teste',
+                    level: 'Básico',
+                    thumbnail: 'https://via.placeholder.com/300x200/667eea/ffffff?text=Teste'
+                };
+                
+                const savedCourse = window.dataManager.addCourse(testCourse);
+                if (savedCourse) {
+                    showResult('createCourse-result', 
+                        `✅ Curso criado com sucesso!<br>
+                        ID: ${savedCourse.id}<br>
+                        Título: ${savedCourse.title}`, 
+                        'success');
+                } else {
+                    showResult('createCourse-result', '❌ Erro ao criar curso', 'error');
+                }
+            } catch (error) {
+                showResult('createCourse-result', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+        
+        function testListCourses() {
+            try {
+                if (!window.dataManager) {
+                    showResult('listCourses-result', '❌ DataManager não encontrado', 'error');
+                    return;
+                }
+                
+                const data = window.dataManager.getData();
+                const courses = data.courses;
+                
+                if (courses.length === 0) {
+                    showResult('listCourses-result', 'ℹ️ Nenhum curso encontrado no sistema', 'info');
+                    return;
+                }
+                
+                let coursesList = courses.map(course => 
+                    `• ${course.title} (${course.category}) - ${course.status}`
+                ).join('<br>');
+                
+                showResult('listCourses-result', 
+                    `📚 Cursos encontrados (${courses.length}):<br>${coursesList}`, 
+                    'success');
+            } catch (error) {
+                showResult('listCourses-result', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+        
+        function testClearData() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                try {
+                    if (!window.dataManager) {
+                        showResult('clearData-result', '❌ DataManager não encontrado', 'error');
+                        return;
+                    }
+                    
+                    window.dataManager.clearAllData();
+                    showResult('clearData-result', '✅ Todos os dados foram limpos com sucesso!', 'success');
+                } catch (error) {
+                    showResult('clearData-result', `❌ Erro: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        // Executar teste inicial quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                testDataManager();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

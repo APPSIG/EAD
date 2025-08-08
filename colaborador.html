@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Colaborador Enorsul  - EAD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/colaborador.css">
+</head>
+<body>
+    <!-- Header do Colaborador -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EAD Colaborador</span>
+            </div>
+            
+            <nav class="nav">
+                <a href="#meus-cursos" class="nav-link active">
+                    <i class="fas fa-book"></i>
+                    <span>Meus Cursos</span>
+                </a>
+                <a href="#biblioteca" class="nav-link">
+                    <i class="fas fa-archive"></i>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="#certificados" class="nav-link">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificados</span>
+                </a>
+                <a href="#perfil" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40x40/007bff/ffffff?text=U" alt="Avatar" class="avatar">
+                    <div class="user-details">
+                        <span class="user-name">João Silva</span>
+                        <span class="user-role">Colaborador</span>
+                    </div>
+                </div>
+                <div class="user-stats">
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span id="user-points">1,250</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-trophy"></i>
+                        <span id="user-badges">8</span>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-logout" onclick="authSystem.logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <!-- Seção: Meus Cursos -->
+        <section id="meus-cursos" class="section active">
+            <div class="section-header">
+                <h1>Meus Cursos</h1>
+                <div class="filters">
+                    <select id="status-filter" class="filter-select">
+                        <option value="all">Todos os Status</option>
+                        <option value="em-andamento">Em Andamento</option>
+                        <option value="concluido">Concluído</option>
+                        <option value="nao-iniciado">Não Iniciado</option>
+                    </select>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="course-search" placeholder="Buscar cursos...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="courses-grid" id="my-courses-grid">
+                <!-- Cursos serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Seção: Biblioteca -->
+        <section id="biblioteca" class="section">
+            <div class="section-header">
+                <h1>Biblioteca de Cursos</h1>
+                <div class="filters">
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">Todas as Categorias</option>
+                        <option value="tecnologia">Tecnologia</option>
+                        <option value="gestao">Gestão</option>
+                        <option value="vendas">Vendas</option>
+                        <option value="rh">Recursos Humanos</option>
+                    </select>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="library-search" placeholder="Buscar na biblioteca...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="courses-grid" id="library-grid">
+                <!-- Cursos da biblioteca serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Seção: Certificados -->
+        <section id="certificados" class="section">
+            <div class="section-header">
+                <h1>Meus Certificados</h1>
+            </div>
+
+            <div class="certificates-grid" id="certificates-grid">
+                <!-- Certificados serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Seção: Perfil -->
+        <section id="perfil" class="section">
+            <div class="section-header">
+                <h1>Meu Perfil</h1>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="https://via.placeholder.com/120x120/007bff/ffffff?text=JS" alt="Avatar" class="profile-avatar" id="profile-avatar">
+                            <div class="avatar-overlay">
+                                <label for="avatar-upload" class="avatar-upload-btn">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                                <input type="file" id="avatar-upload" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                            </div>
+                        </div>
+                        <div class="profile-info">
+                            <h2>João Silva</h2>
+                            <p>Colaborador - Departamento de Vendas</p>
+                            <p>Membro desde: Janeiro 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Cursos Concluídos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1,250</div>
+                            <div class="stat-label">Pontos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Badges</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Taxa de Conclusão</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-section">
+                        <h3>Informações Pessoais</h3>
+                        <div class="detail-item">
+                            <label>Email:</label>
+                            <span>joao.silva@empresa.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Departamento:</label>
+                            <span>Vendas</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Cargo:</label>
+                            <span>Vendedor Sênior</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Conquistas Recentes</h3>
+                        <div class="achievements-list" id="achievements-list">
+                            <!-- Conquistas serão carregadas dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary" onclick="document.getElementById('avatar-input').click()">
+                        <i class="fas fa-upload"></i>
+                        Atualizar Avatar
+                    </button>
+                    <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                    <button class="btn btn-secondary" onclick="testSync()">
+                        <i class="fas fa-sync"></i>
+                        Testar Sincronização
+                    </button>
+                    <button class="btn btn-warning" onclick="debugMaterials()">
+                        <i class="fas fa-bug"></i>
+                        Debug Materiais
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Curso -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2 id="modal-course-title">Nome do Curso</h2>
+                <button class="close-btn" onclick="closeCourseModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="course-content">
+                    <div class="course-video">
+                        <video id="course-video" controls>
+                            <source src="" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                    <div class="course-info">
+                        <div class="progress-section">
+                            <h3>Progresso do Curso</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="course-progress"></div>
+                            </div>
+                            <span class="progress-text" id="progress-text">0% Concluído</span>
+                        </div>
+                        
+                        <div class="materials-section">
+                            <h3>Materiais do Curso</h3>
+                            <div class="materials-list" id="materials-list">
+                                <!-- Materiais serão carregados dinamicamente -->
+                            </div>
+                        </div>
+
+                        <div class="assessment-section" id="assessment-section" style="display: none;">
+                            <h3>Avaliação</h3>
+                            <div class="quiz-container" id="quiz-container">
+                                <!-- Quiz será carregado dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCourseModal()">Fechar</button>
+                <button class="btn btn-primary" id="next-lesson-btn" onclick="nextLesson()">Próxima Aula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Certificado -->
+    <div id="certificate-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Certificado de Conclusão</h2>
+                <button class="close-btn" onclick="closeCertificateModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="certificate-preview" id="certificate-preview">
+                    <!-- Certificado será carregado dinamicamente -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCertificateModal()">Fechar</button>
+                <button class="btn btn-primary" onclick="downloadCertificate()">
+                    <i class="fas fa-download"></i> Baixar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth-system.js"></script>
+    <script src="js/colaborador.js"></script>
+    
+    <script>
+        // Proteção de rota - verificar se usuário é colaborador
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado, verificando sistemas...');
+            
+            // Verificar se todos os sistemas estão disponíveis
+            if (!window.dataManager) {
+                console.error('DataManager não está disponível!');
+                return;
+            }
+            
+            if (!window.authSystem) {
+                console.error('AuthSystem não está disponível!');
+                return;
+            }
+            
+            console.log('Todos os sistemas estão disponíveis');
+            
+            if (window.authSystem) {
+                if (!window.authSystem.protectRoute('colaborador')) {
+                    return; // Redirecionamento será feito pelo authSystem
+                }
+                
+                // Atualizar interface com dados do usuário
+                window.authSystem.updateUI();
+            }
+            
+            // Verificar se o sistema do colaborador foi inicializado
+            if (window.colaboradorSystem) {
+                console.log('Sistema do colaborador inicializado com sucesso');
+            } else {
+                console.error('Sistema do colaborador não foi inicializado!');
+            }
+        });
+        
+        // Função para testar sincronização manualmente
+        function testSync() {
+            console.log('=== TESTE MANUAL DE SINCRONIZAÇÃO ===');
+            if (window.dataManager) {
+                const data = window.dataManager.getData();
+                console.log('Dados atuais:', data);
+                console.log('Cursos:', data.courses.length);
+                console.log('Usuários:', data.users.length);
+            }
+            if (window.colaboradorSystem) {
+                console.log('Cursos da biblioteca:', window.colaboradorSystem.libraryCourses.length);
+                console.log('Meus cursos:', window.colaboradorSystem.myCourses.length);
+            }
+            console.log('=====================================');
+        }
+        
+        // Expor função de teste globalmente
+        window.testSync = testSync;
+        
+        // Função para debug dos materiais
+        function debugMaterials() {
+            console.log('=== DEBUG MATERIAIS ===');
+            
+            if (window.dataManager) {
+                const data = window.dataManager.getData();
+                console.log('Dados completos do sistema:', data);
+                
+                if (data.courses && data.courses.length > 0) {
+                    console.log('Cursos encontrados:', data.courses.length);
+                    data.courses.forEach((course, index) => {
+                        console.log(`Curso ${index + 1}:`, course.title);
+                        console.log('  - Materiais:', course.materials ? course.materials.length : 'NÃO DEFINIDO');
+                        if (course.materials) {
+                            course.materials.forEach((material, mIndex) => {
+                                console.log(`    Material ${mIndex + 1}:`, material);
+                            });
+                        }
+                        console.log('  - Assessment:', course.assessment ? 'SIM' : 'NÃO');
+                        console.log('---');
+                    });
+                } else {
+                    console.log('Nenhum curso encontrado no sistema!');
+                }
+            } else {
+                console.log('DataManager não está disponível!');
+            }
+            
+            if (window.colaboradorSystem) {
+                console.log('Cursos da biblioteca do colaborador:', window.colaboradorSystem.libraryCourses.length);
+                console.log('Meus cursos:', window.colaboradorSystem.myCourses.length);
+                
+                if (window.colaboradorSystem.libraryCourses.length > 0) {
+                    console.log('Primeiro curso da biblioteca:', window.colaboradorSystem.libraryCourses[0]);
+                    console.log('Materiais do primeiro curso:', window.colaboradorSystem.libraryCourses[0].materials);
+                }
+            } else {
+                console.log('Sistema do colaborador não está disponível!');
+            }
+            
+            console.log('========================');
+        }
+        
+        // Expor função de debug globalmente
+        window.debugMaterials = debugMaterials;
+        
+        // Função para lidar com upload de avatar
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validar tipo de arquivo
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            // Validar tamanho do arquivo (máximo 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                
+                // Atualizar avatar no perfil
+                const profileAvatar = document.getElementById('profile-avatar');
+                if (profileAvatar) {
+                    profileAvatar.src = imageData;
+                }
+                
+                // Atualizar avatar no header
+                const headerAvatar = document.querySelector('.user-info .avatar');
+                if (headerAvatar) {
+                    headerAvatar.src = imageData;
+                }
+                
+                // Salvar no sistema de autenticação
+                if (window.authSystem && window.authSystem.currentUser) {
+                    window.authSystem.currentUser.avatar = imageData;
+                    window.authSystem.updateUserAvatar(imageData);
+                }
+                
+                // Mostrar mensagem de sucesso
+                showNotification('Avatar atualizado com sucesso!', 'success');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Função para mostrar notificações
+        function showNotification(message, type = 'info') {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#007bff'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 5px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</body>
+</html>

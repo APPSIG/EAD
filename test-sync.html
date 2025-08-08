@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Sincronização - EAD System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de Sincronização - EAD System</h1>
+        
+        <div class="test-section">
+            <h3>Status dos Sistemas</h3>
+            <div id="system-status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Testes de Sincronização</h3>
+            <button class="btn" onclick="testDataManager()">Testar DataManager</button>
+            <button class="btn" onclick="testEventSystem()">Testar Sistema de Eventos</button>
+            <button class="btn" onclick="testCourseCreation()">Criar Curso de Teste</button>
+            <button class="btn" onclick="testDataSync()">Testar Sincronização</button>
+            <button class="btn" onclick="clearLog()">Limpar Log</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Log de Eventos</h3>
+            <div id="event-log" class="log"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Dados Atuais</h3>
+            <div id="current-data" class="log"></div>
+        </div>
+    </div>
+
+    <script>
+        // Log de eventos
+        function log(message, type = 'info') {
+            const logElement = document.getElementById('event-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            logElement.textContent += logEntry;
+            logElement.scrollTop = logElement.scrollHeight;
+            console.log(logEntry.trim());
+        }
+
+        function clearLog() {
+            document.getElementById('event-log').textContent = '';
+        }
+
+        // Verificar status dos sistemas
+        function checkSystemStatus() {
+            const statusDiv = document.getElementById('system-status');
+            let statusHTML = '';
+            
+            // Verificar DataManager
+            if (window.dataManager) {
+                statusHTML += '<div class="status success">✅ DataManager: Disponível</div>';
+                log('DataManager está disponível', 'success');
+            } else {
+                statusHTML += '<div class="status error">❌ DataManager: Não disponível</div>';
+                log('DataManager não está disponível', 'error');
+            }
+            
+            // Verificar AuthSystem
+            if (window.authSystem) {
+                statusHTML += '<div class="status success">✅ AuthSystem: Disponível</div>';
+                log('AuthSystem está disponível', 'success');
+            } else {
+                statusHTML += '<div class="status error">❌ AuthSystem: Não disponível</div>';
+                log('AuthSystem não está disponível', 'error');
+            }
+            
+            // Verificar ColaboradorSystem
+            if (window.colaboradorSystem) {
+                statusHTML += '<div class="status success">✅ ColaboradorSystem: Disponível</div>';
+                log('ColaboradorSystem está disponível', 'success');
+            } else {
+                statusHTML += '<div class="status error">❌ ColaboradorSystem: Não disponível</div>';
+                log('ColaboradorSystem não está disponível', 'error');
+            }
+            
+            statusDiv.innerHTML = statusHTML;
+        }
+
+        // Testar DataManager
+        function testDataManager() {
+            log('Iniciando teste do DataManager...', 'info');
+            
+            if (!window.dataManager) {
+                log('DataManager não está disponível', 'error');
+                return;
+            }
+            
+            const data = window.dataManager.getData();
+            log(`Dados carregados: ${JSON.stringify(data, null, 2)}`, 'info');
+            
+            // Atualizar visualização dos dados
+            document.getElementById('current-data').textContent = JSON.stringify(data, null, 2);
+        }
+
+        // Testar sistema de eventos
+        function testEventSystem() {
+            log('Iniciando teste do sistema de eventos...', 'info');
+            
+            // Listener para eventos dataChanged
+            document.addEventListener('dataChanged', (event) => {
+                log(`Evento dataChanged recebido: ${JSON.stringify(event.detail)}`, 'success');
+            });
+            
+            // Listener para eventos dataManagerChanged
+            document.addEventListener('dataManagerChanged', (event) => {
+                log(`Evento dataManagerChanged recebido: ${JSON.stringify(event.detail)}`, 'success');
+            });
+            
+            // Simular mudança de dados
+            if (window.dataManager) {
+                log('Simulando mudança de dados...', 'info');
+                const data = window.dataManager.getData();
+                data.lastUpdate = new Date().toISOString();
+                window.dataManager.saveData(data);
+            }
+        }
+
+        // Criar curso de teste
+        function testCourseCreation() {
+            log('Criando curso de teste...', 'info');
+            
+            if (!window.dataManager) {
+                log('DataManager não está disponível', 'error');
+                return;
+            }
+            
+            const testCourse = {
+                title: `Curso de Teste ${Date.now()}`,
+                category: 'Tecnologia',
+                description: 'Este é um curso de teste para verificar a sincronização.',
+                duration: '1h 30min',
+                lessons: 5,
+                status: 'ativo'
+            };
+            
+            try {
+                const createdCourse = window.dataManager.addCourse(testCourse);
+                log(`Curso criado com sucesso: ${createdCourse.title}`, 'success');
+                testDataManager(); // Atualizar visualização
+            } catch (error) {
+                log(`Erro ao criar curso: ${error.message}`, 'error');
+            }
+        }
+
+        // Testar sincronização
+        function testDataSync() {
+            log('Iniciando teste de sincronização...', 'info');
+            
+            if (!window.colaboradorSystem) {
+                log('ColaboradorSystem não está disponível', 'error');
+                return;
+            }
+            
+            // Forçar recarregamento
+            window.colaboradorSystem.loadData();
+            window.colaboradorSystem.renderMyCourses();
+            window.colaboradorSystem.renderLibrary();
+            
+            log(`Cursos da biblioteca: ${window.colaboradorSystem.libraryCourses.length}`, 'info');
+            log(`Meus cursos: ${window.colaboradorSystem.myCourses.length}`, 'info');
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Página de teste carregada', 'info');
+            
+            // Aguardar um pouco para os sistemas carregarem
+            setTimeout(() => {
+                checkSystemStatus();
+                testDataManager();
+            }, 500);
+        });
+
+        // Expor funções globalmente
+        window.testDataManager = testDataManager;
+        window.testEventSystem = testEventSystem;
+        window.testCourseCreation = testCourseCreation;
+        window.testDataSync = testDataSync;
+        window.clearLog = clearLog;
+    </script>
+</body>
+</html>

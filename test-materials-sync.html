@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Sincronização de Materiais - EAD</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #5a6fd8;
+        }
+        .test-result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Teste de Sincronização de Materiais</h1>
+        <p>Este teste verifica se os materiais adicionados no index estão sendo sincronizados corretamente na área do colaborador.</p>
+        
+        <div class="test-section">
+            <h2>1. Verificar Dados do Sistema</h2>
+            <button class="test-button" onclick="checkSystemData()">Verificar Dados do Sistema</button>
+            <div id="system-data-result" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Criar Curso de Teste</h2>
+            <button class="test-button" onclick="createTestCourse()">Criar Curso de Teste com Materiais</button>
+            <div id="create-course-result" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. Verificar Materiais no Colaborador</h2>
+            <button class="test-button" onclick="checkColaboradorMaterials()">Verificar Materiais</button>
+            <div id="colaborador-result" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. Teste Completo de Sincronização</h2>
+            <button class="test-button" onclick="runFullTest()">Executar Teste Completo</button>
+            <div id="full-test-result" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. Limpar Dados de Teste</h2>
+            <button class="test-button" onclick="clearTestData()">Limpar Dados de Teste</button>
+            <div id="clear-result" class="test-result"></div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth-system.js"></script>
+    
+    <script>
+        // Inicializar sistemas
+        let dataManager, authSystem;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            dataManager = new DataManager();
+            authSystem = new AuthSystem();
+            
+            console.log('Sistemas inicializados para teste');
+        });
+        
+        function logResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : type === 'warning' ? 'warning' : 'info';
+            
+            element.innerHTML += `[${timestamp}] ${message}\n`;
+            element.scrollTop = element.scrollHeight;
+        }
+        
+        function checkSystemData() {
+            const resultElement = document.getElementById('system-data-result');
+            resultElement.innerHTML = '';
+            
+            logResult('system-data-result', '=== VERIFICAÇÃO DOS DADOS DO SISTEMA ===', 'info');
+            
+            if (!dataManager) {
+                logResult('system-data-result', '❌ DataManager não está disponível!', 'error');
+                return;
+            }
+            
+            const data = dataManager.getData();
+            if (!data) {
+                logResult('system-data-result', '❌ Nenhum dado encontrado no sistema', 'error');
+                return;
+            }
+            
+            logResult('system-data-result', `✅ Dados do sistema carregados com sucesso`, 'success');
+            logResult('system-data-result', `📊 Total de cursos: ${data.courses.length}`, 'info');
+            logResult('system-data-result', `👥 Total de usuários: ${data.users.length}`, 'info');
+            
+            if (data.courses.length > 0) {
+                logResult('system-data-result', '\n📚 CURSOS ENCONTRADOS:', 'info');
+                data.courses.forEach((course, index) => {
+                    logResult('system-data-result', `${index + 1}. ${course.title} (${course.category})`, 'info');
+                    logResult('system-data-result', `   - Materiais: ${course.materials ? course.materials.length : 'NÃO DEFINIDO'}`, 
+                             course.materials && course.materials.length > 0 ? 'success' : 'warning');
+                    logResult('system-data-result', `   - Assessment: ${course.assessment ? 'SIM' : 'NÃO'}`, 
+                             course.assessment ? 'success' : 'warning');
+                });
+            } else {
+                logResult('system-data-result', '⚠️ Nenhum curso encontrado no sistema', 'warning');
+            }
+        }
+        
+        function createTestCourse() {
+            const resultElement = document.getElementById('create-course-result');
+            resultElement.innerHTML = '';
+            
+            logResult('create-course-result', '=== CRIANDO CURSO DE TESTE ===', 'info');
+            
+            if (!dataManager) {
+                logResult('create-course-result', '❌ DataManager não está disponível!', 'error');
+                return;
+            }
+            
+            const testCourse = {
+                title: 'Curso de Teste - Sincronização de Materiais',
+                description: 'Este é um curso de teste para verificar a sincronização de materiais entre o index e o colaborador.',
+                category: 'Tecnologia',
+                duration: 120,
+                lessons: 8,
+                instructor: 'Instrutor de Teste',
+                level: 'Intermediário',
+                materials: [
+                    { type: 'video', title: 'Introdução ao Curso de Teste', duration: '15min', url: '#' },
+                    { type: 'pdf', title: 'Material de Apoio - Teste', size: '2.5MB', url: '#' },
+                    { type: 'video', title: 'Demonstração Prática - Teste', duration: '25min', url: '#' },
+                    { type: 'quiz', title: 'Quiz de Teste', questions: 5, url: '#' },
+                    { type: 'pdf', title: 'Documentação de Teste', size: '3.2MB', url: '#' }
+                ],
+                assessment: {
+                    questions: [
+                        {
+                            id: 1,
+                            question: 'Este é um teste de sincronização?',
+                            options: ['Sim', 'Não', 'Talvez', 'Não sei'],
+                            correct: 0
+                        },
+                        {
+                            id: 2,
+                            question: 'Os materiais estão sendo sincronizados corretamente?',
+                            options: ['Sim', 'Não', 'Em teste', 'Ainda não'],
+                            correct: 2
+                        }
+                    ]
+                }
+            };
+            
+            try {
+                const savedCourse = dataManager.addCourse(testCourse);
+                if (savedCourse) {
+                    logResult('create-course-result', `✅ Curso criado com sucesso: ${savedCourse.title}`, 'success');
+                    logResult('create-course-result', `📋 ID do curso: ${savedCourse.id}`, 'info');
+                    logResult('create-course-result', `📚 Materiais: ${savedCourse.materials.length}`, 'success');
+                    logResult('create-course-result', `📝 Questões: ${savedCourse.assessment.questions.length}`, 'success');
+                } else {
+                    logResult('create-course-result', '❌ Erro ao criar curso', 'error');
+                }
+            } catch (error) {
+                logResult('create-course-result', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+        
+        function checkColaboradorMaterials() {
+            const resultElement = document.getElementById('colaborador-result');
+            resultElement.innerHTML = '';
+            
+            logResult('colaborador-result', '=== VERIFICANDO MATERIAIS NO COLABORADOR ===', 'info');
+            
+            if (!dataManager) {
+                logResult('colaborador-result', '❌ DataManager não está disponível!', 'error');
+                return;
+            }
+            
+            const data = dataManager.getData();
+            const testCourse = data.courses.find(c => c.title.includes('Teste - Sincronização'));
+            
+            if (!testCourse) {
+                logResult('colaborador-result', '⚠️ Curso de teste não encontrado. Execute primeiro o teste de criação.', 'warning');
+                return;
+            }
+            
+            logResult('colaborador-result', `📚 Curso encontrado: ${testCourse.title}`, 'success');
+            logResult('colaborador-result', `📋 ID: ${testCourse.id}`, 'info');
+            
+            if (testCourse.materials && testCourse.materials.length > 0) {
+                logResult('colaborador-result', `✅ Materiais encontrados: ${testCourse.materials.length}`, 'success');
+                testCourse.materials.forEach((material, index) => {
+                    logResult('colaborador-result', `   ${index + 1}. ${material.title} (${material.type})`, 'info');
+                });
+            } else {
+                logResult('colaborador-result', '❌ Nenhum material encontrado no curso', 'error');
+            }
+            
+            if (testCourse.assessment && testCourse.assessment.questions) {
+                logResult('colaborador-result', `✅ Assessment encontrado: ${testCourse.assessment.questions.length} questões`, 'success');
+            } else {
+                logResult('colaborador-result', '❌ Assessment não encontrado no curso', 'error');
+            }
+            
+            // Simular carregamento no colaborador
+            logResult('colaborador-result', '\n🔄 SIMULANDO CARREGAMENTO NO COLABORADOR:', 'info');
+            
+            const libraryCourses = data.courses.filter(course => course.status === 'ativo');
+            const testCourseInLibrary = libraryCourses.find(c => c.id === testCourse.id);
+            
+            if (testCourseInLibrary) {
+                logResult('colaborador-result', '✅ Curso encontrado na biblioteca do colaborador', 'success');
+                logResult('colaborador-result', `📚 Materiais na biblioteca: ${testCourseInLibrary.materials ? testCourseInLibrary.materials.length : 'NÃO DEFINIDO'}`, 
+                         testCourseInLibrary.materials && testCourseInLibrary.materials.length > 0 ? 'success' : 'error');
+            } else {
+                logResult('colaborador-result', '❌ Curso não encontrado na biblioteca do colaborador', 'error');
+            }
+        }
+        
+        function runFullTest() {
+            const resultElement = document.getElementById('full-test-result');
+            resultElement.innerHTML = '';
+            
+            logResult('full-test-result', '=== TESTE COMPLETO DE SINCRONIZAÇÃO ===', 'info');
+            
+            // Passo 1: Verificar sistema
+            logResult('full-test-result', '1️⃣ Verificando sistema...', 'info');
+            if (!dataManager) {
+                logResult('full-test-result', '❌ DataManager não disponível', 'error');
+                return;
+            }
+            logResult('full-test-result', '✅ Sistema OK', 'success');
+            
+            // Passo 2: Criar curso
+            logResult('full-test-result', '2️⃣ Criando curso de teste...', 'info');
+            const testCourse = {
+                title: 'Teste Completo - ' + new Date().toLocaleTimeString(),
+                description: 'Curso para teste completo de sincronização',
+                category: 'Vendas',
+                duration: 90,
+                lessons: 6,
+                materials: [
+                    { type: 'video', title: 'Vídeo de Teste 1', duration: '10min', url: '#' },
+                    { type: 'pdf', title: 'PDF de Teste 1', size: '1.5MB', url: '#' },
+                    { type: 'quiz', title: 'Quiz de Teste 1', questions: 3, url: '#' }
+                ],
+                assessment: {
+                    questions: [
+                        {
+                            id: 1,
+                            question: 'Questão de teste 1?',
+                            options: ['Opção A', 'Opção B', 'Opção C', 'Opção D'],
+                            correct: 0
+                        }
+                    ]
+                }
+            };
+            
+            const savedCourse = dataManager.addCourse(testCourse);
+            if (savedCourse) {
+                logResult('full-test-result', '✅ Curso criado com sucesso', 'success');
+            } else {
+                logResult('full-test-result', '❌ Falha ao criar curso', 'error');
+                return;
+            }
+            
+            // Passo 3: Verificar sincronização
+            logResult('full-test-result', '3️⃣ Verificando sincronização...', 'info');
+            const data = dataManager.getData();
+            const courseInSystem = data.courses.find(c => c.id === savedCourse.id);
+            
+            if (courseInSystem && courseInSystem.materials && courseInSystem.materials.length > 0) {
+                logResult('full-test-result', '✅ Materiais sincronizados no sistema', 'success');
+                logResult('full-test-result', `📚 Total de materiais: ${courseInSystem.materials.length}`, 'info');
+            } else {
+                logResult('full-test-result', '❌ Materiais não sincronizados', 'error');
+            }
+            
+            // Passo 4: Simular acesso do colaborador
+            logResult('full-test-result', '4️⃣ Simulando acesso do colaborador...', 'info');
+            const libraryCourses = data.courses.filter(c => c.status === 'ativo');
+            const courseInLibrary = libraryCourses.find(c => c.id === savedCourse.id);
+            
+            if (courseInLibrary) {
+                logResult('full-test-result', '✅ Curso disponível na biblioteca do colaborador', 'success');
+                if (courseInLibrary.materials && courseInLibrary.materials.length > 0) {
+                    logResult('full-test-result', '✅ Materiais disponíveis para o colaborador', 'success');
+                    logResult('full-test-result', `📚 Materiais: ${courseInLibrary.materials.length}`, 'info');
+                } else {
+                    logResult('full-test-result', '❌ Materiais não disponíveis para o colaborador', 'error');
+                }
+            } else {
+                logResult('full-test-result', '❌ Curso não disponível na biblioteca', 'error');
+            }
+            
+            logResult('full-test-result', '🎉 Teste completo finalizado!', 'success');
+        }
+        
+        function clearTestData() {
+            const resultElement = document.getElementById('clear-result');
+            resultElement.innerHTML = '';
+            
+            logResult('clear-result', '=== LIMPANDO DADOS DE TESTE ===', 'info');
+            
+            if (!dataManager) {
+                logResult('clear-result', '❌ DataManager não está disponível!', 'error');
+                return;
+            }
+            
+            const data = dataManager.getData();
+            const testCourses = data.courses.filter(c => 
+                c.title.includes('Teste') || c.title.includes('Sincronização')
+            );
+            
+            if (testCourses.length === 0) {
+                logResult('clear-result', 'ℹ️ Nenhum curso de teste encontrado para remover', 'info');
+                return;
+            }
+            
+            let removedCount = 0;
+            testCourses.forEach(course => {
+                const removed = dataManager.deleteCourse(course.id);
+                if (removed) {
+                    logResult('clear-result', `✅ Removido: ${course.title}`, 'success');
+                    removedCount++;
+                } else {
+                    logResult('clear-result', `❌ Falha ao remover: ${course.title}`, 'error');
+                }
+            });
+            
+            logResult('clear-result', `🎯 Total de cursos removidos: ${removedCount}`, 'success');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Área do Colaborador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #5a6fd8;
+        }
+        .log-area {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Teste do Sistema do Colaborador</h1>
+        
+        <div class="test-section">
+            <h3>1. Verificar Inicialização</h3>
+            <button class="test-button" onclick="testInitialization()">Testar Inicialização</button>
+            <div id="init-status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. Verificar Dados</h3>
+            <button class="test-button" onclick="testDataLoading()">Carregar Dados</button>
+            <button class="test-button" onclick="testSampleData()">Criar Dados de Exemplo</button>
+            <div id="data-status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. Testar Funcionalidades</h3>
+            <button class="test-button" onclick="testCourseEnrollment()">Testar Inscrição</button>
+            <button class="test-button" onclick="testCourseOpening()">Testar Abertura de Curso</button>
+            <button class="test-button" onclick="testModal()">Testar Modal</button>
+            <div id="function-status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. Logs do Sistema</h3>
+            <button class="test-button" onclick="clearLogs()">Limpar Logs</button>
+            <div class="log-area" id="log-area"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. Ir para Sistema Principal</h3>
+            <a href="colaborador.html" class="test-button" style="text-decoration: none; display: inline-block;">
+                <i class="fas fa-external-link-alt"></i> Abrir Sistema do Colaborador
+            </a>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/colaborador.js"></script>
+    
+    <script>
+        let colaboradorSystem;
+        let originalConsoleLog = console.log;
+        let originalConsoleError = console.error;
+        
+        // Interceptar logs do console
+        function setupLogInterception() {
+            console.log = function(...args) {
+                originalConsoleLog.apply(console, args);
+                addLog('LOG', args.join(' '));
+            };
+            
+            console.error = function(...args) {
+                originalConsoleError.apply(console, args);
+                addLog('ERROR', args.join(' '));
+            };
+        }
+        
+        function addLog(type, message) {
+            const logArea = document.getElementById('log-area');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<span style="color: #666;">[${timestamp}]</span> <span style="color: ${type === 'ERROR' ? '#dc3545' : '#28a745'};">[${type}]</span> ${message}`;
+            logArea.appendChild(logEntry);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+        
+        function addStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const status = document.createElement('div');
+            status.className = `status ${type}`;
+            status.textContent = message;
+            element.appendChild(status);
+        }
+        
+        function clearStatus(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+        
+        function clearLogs() {
+            document.getElementById('log-area').innerHTML = '';
+        }
+        
+        function testInitialization() {
+            clearStatus('init-status');
+            addStatus('init-status', 'Iniciando teste de inicialização...', 'info');
+            
+            try {
+                if (typeof ColaboradorSystem !== 'undefined') {
+                    colaboradorSystem = new ColaboradorSystem();
+                    addStatus('init-status', '✅ Sistema inicializado com sucesso!', 'success');
+                } else {
+                    addStatus('init-status', '❌ Classe ColaboradorSystem não encontrada!', 'error');
+                }
+            } catch (error) {
+                addStatus('init-status', `❌ Erro na inicialização: ${error.message}`, 'error');
+            }
+        }
+        
+        function testDataLoading() {
+            clearStatus('data-status');
+            addStatus('data-status', 'Testando carregamento de dados...', 'info');
+            
+            try {
+                const data = window.dataManager.getData();
+                if (data) {
+                    addStatus('data-status', `✅ Dados carregados: ${data.courses.length} cursos, ${data.users.length} usuários`, 'success');
+                } else {
+                    addStatus('data-status', '❌ Nenhum dado encontrado no sistema', 'error');
+                }
+            } catch (error) {
+                addStatus('data-status', `❌ Erro ao carregar dados: ${error.message}`, 'error');
+            }
+        }
+        
+        function testSampleData() {
+            clearStatus('data-status');
+            addStatus('data-status', 'Criando dados de exemplo...', 'info');
+            
+            try {
+                // Criar alguns cursos de exemplo
+                const sampleCourses = [
+                    {
+                        title: 'Teste de Vendas',
+                        category: 'Vendas',
+                        description: 'Curso de teste para vendas',
+                        duration: '1h',
+                        lessons: 3,
+                        status: 'ativo'
+                    },
+                    {
+                        title: 'Teste de Tecnologia',
+                        category: 'Tecnologia',
+                        description: 'Curso de teste para tecnologia',
+                        duration: '2h',
+                        lessons: 5,
+                        status: 'ativo'
+                    }
+                ];
+                
+                sampleCourses.forEach(course => {
+                    window.dataManager.addCourse(course);
+                });
+                
+                addStatus('data-status', '✅ Dados de exemplo criados com sucesso!', 'success');
+            } catch (error) {
+                addStatus('data-status', `❌ Erro ao criar dados: ${error.message}`, 'error');
+            }
+        }
+        
+        function testCourseEnrollment() {
+            clearStatus('function-status');
+            addStatus('function-status', 'Testando inscrição em curso...', 'info');
+            
+            try {
+                if (colaboradorSystem && colaboradorSystem.libraryCourses.length > 0) {
+                    const courseId = colaboradorSystem.libraryCourses[0].id;
+                    colaboradorSystem.enrollCourse(courseId);
+                    addStatus('function-status', '✅ Inscrição testada com sucesso!', 'success');
+                } else {
+                    addStatus('function-status', '❌ Nenhum curso disponível para teste', 'error');
+                }
+            } catch (error) {
+                addStatus('function-status', `❌ Erro no teste de inscrição: ${error.message}`, 'error');
+            }
+        }
+        
+        function testCourseOpening() {
+            clearStatus('function-status');
+            addStatus('function-status', 'Testando abertura de curso...', 'info');
+            
+            try {
+                if (colaboradorSystem && colaboradorSystem.myCourses.length > 0) {
+                    const courseId = colaboradorSystem.myCourses[0].id;
+                    colaboradorSystem.openCourse(courseId);
+                    addStatus('function-status', '✅ Abertura de curso testada com sucesso!', 'success');
+                } else {
+                    addStatus('function-status', '❌ Nenhum curso inscrito para teste', 'error');
+                }
+            } catch (error) {
+                addStatus('function-status', `❌ Erro no teste de abertura: ${error.message}`, 'error');
+            }
+        }
+        
+        function testModal() {
+            clearStatus('function-status');
+            addStatus('function-status', 'Testando modal...', 'info');
+            
+            try {
+                if (colaboradorSystem) {
+                    colaboradorSystem.showCourseModal();
+                    setTimeout(() => {
+                        colaboradorSystem.closeCourseModal();
+                        addStatus('function-status', '✅ Modal testado com sucesso!', 'success');
+                    }, 1000);
+                } else {
+                    addStatus('function-status', '❌ Sistema não inicializado', 'error');
+                }
+            } catch (error) {
+                addStatus('function-status', `❌ Erro no teste do modal: ${error.message}`, 'error');
+            }
+        }
+        
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            setupLogInterception();
+            addLog('INFO', 'Página de teste carregada');
+            
+            // Tentar inicializar o sistema automaticamente
+            setTimeout(() => {
+                if (typeof ColaboradorSystem !== 'undefined') {
+                    colaboradorSystem = new ColaboradorSystem();
+                    addLog('INFO', 'Sistema inicializado automaticamente');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
